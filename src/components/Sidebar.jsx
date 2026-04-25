@@ -9,7 +9,7 @@ const navItems = [
 
 const moduleColors = ['#7c3aed','#06b6d4','#ec4899','#10b981','#f59e0b'];
 
-export default function Sidebar({ activeTab, activeModule, onNavigate, isOpen }) {
+export default function Sidebar({ activeTab, activeModule, onNavigate, isOpen, isDark, onToggleTheme }) {
   return (
     <nav className={`sidebar ${isOpen ? 'open' : ''}`}>
       {/* Header */}
@@ -66,8 +66,24 @@ export default function Sidebar({ activeTab, activeModule, onNavigate, isOpen })
         ))}
       </div>
 
+      {/* Theme Toggle */}
+      <div className="theme-toggle-wrap">
+        <span className="theme-toggle-label">
+          {isDark ? '🌙' : '☀️'}
+          {isDark ? 'Dark Mode' : 'Light Mode'}
+        </span>
+        <label className="theme-toggle-switch" title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>
+          <input
+            type="checkbox"
+            checked={!isDark}
+            onChange={onToggleTheme}
+          />
+          <span className="theme-toggle-slider" />
+        </label>
+      </div>
+
       {/* Quick Stats */}
-      <div className="nav-section" style={{ marginTop: 'auto', borderTop: '1px solid var(--border)', paddingTop: '16px' }}>
+      <div className="nav-section" style={{ borderTop: '1px solid var(--border)', paddingTop: '16px' }}>
         <div className="nav-section-label">Course Stats</div>
         <div style={{ padding: '0 8px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '12px' }}>

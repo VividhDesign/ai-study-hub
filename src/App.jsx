@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import ModuleHub from './components/ModuleHub';
 import TheoryTab from './components/TheoryTab';
@@ -9,6 +9,17 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('module');
   const [activeModule, setActiveModule] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem('ai-hub-theme');
+    return saved ? saved === 'dark' : true; // default: dark
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('ai-hub-theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark(prev => !prev);
 
   const handleNavigation = (tab, module = null) => {
     setActiveTab(tab);
@@ -59,6 +70,8 @@ export default function App() {
         activeModule={activeModule}
         onNavigate={handleNavigation}
         isOpen={sidebarOpen}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
       />
 
       <main className="main-content">
